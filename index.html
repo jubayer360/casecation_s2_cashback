@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Cashback | CaseCation S2 </title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #0a001a 0%, #1a0033 50%, #2a0044 100%);
+      min-height: 100vh;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .logo-container {
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      max-width: 300px;
+      height: auto;
+      filter: drop-shadow(0 10px 30px rgba(0, 123, 255, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .subtitle, .warning {
+      font-size: 1.1rem;
+      color: #b8c6db;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .warning {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  width: 70%;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.warning ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 15px;
+}
+
+.warning li {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.warning li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background-color: #ffc107;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.warning-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+    .form-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 30px 50px;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      max-width: 900px;
+      width: 100%;
+      padding: 40px 50px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    form:hover {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #00bfff;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #00bfff;
+      margin: 30px 0 15px;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 6px;
+      letter-spacing: 0.8px;
+      user-select: none;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 18px;
+      color: #b8c6db;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      font-weight: 500;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+      outline-offset: 2px;
+    }
+
+    .team-search-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .team-search-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      font-weight: 500;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+      outline-offset: 2px;
+    }
+
+    .team-search-input:focus {
+      outline: none;
+      border-color: #007bff;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+    }
+
+    .team-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .team-dropdown.show {
+      display: block;
+    }
+
+    .team-option {
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .team-option:last-child {
+      border-bottom: none;
+    }
+
+    .team-option:hover {
+      background: rgba(0, 123, 255, 0.2);
+    }
+
+    .team-option.selected {
+      background: rgba(0, 123, 255, 0.3);
+      color: #00bfff;
+    }
+
+    .no-results {
+      padding: 15px;
+      text-align: center;
+      color: #8892b0;
+      font-style: italic;
+    }
+
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 40px;
+      min-height: 48px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    select option {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 8px 12px;
+      font-weight: 500;
+      border: none;
+      background: #1a1a2e;
+    }
+
+    select option:checked {
+      background-color: #007bff;
+      color: white;
+    }
+
+    select option:hover {
+      background-color: #007bff;
+      color: white;
+    }
+
+    select option:disabled {
+      background-color: #2a2a3e;
+      color: #666;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #007bff;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+    }
+
+    select:focus {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="tel"]::placeholder {
+      color: #8892b0;
+    }
+
+    input:invalid, select:invalid {
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    input.error, select.error {
+      border-color: #e74c3c !important;
+      box-shadow: 0 0 15px rgba(231, 76, 60, 0.4) !important;
+    }
+
+
+    #teamName.error {
+      background: rgba(231, 76, 60, 0.1) !important;
+    }
+
+    #teamName.error::placeholder {
+      color: #e74c3c;
+    }
+
+    .checkbox {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      user-select: none;
+      color: #b8c6db;
+      line-height: 1.5;
+    }
+
+    .checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #007bff;
+      border-radius: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .checkbox input[type="checkbox"]:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 15px rgba(0, 123, 255, 0.4);
+    }
+
+    button {
+      margin-top: 40px;
+      width: 100%;
+      padding: 18px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(45deg, #007bff, #00bfff);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 123, 255, 0.3);
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover:not(.loading) {
+      transform: translateY(-2px);
+      background: linear-gradient(45deg, #0056b3, #0099cc);
+      box-shadow: 0 15px 40px rgba(0, 123, 255, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    @keyframes spinner {
+      to { transform: rotate(360deg); }
+    }
+
+    button.loading {
+      pointer-events: none;
+      color: transparent;
+    }
+
+    button.loading::after {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin-top: -10px;
+      margin-left: -10px;
+      border-radius: 50%;
+      border: 3px solid white;
+      border-top-color: transparent;
+      animation: spinner 0.6s linear infinite;
+    }
+
+    .success {
+      margin-top: 25px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: rgba(76, 175, 80, 0.2);
+      border: 1px solid rgba(76, 175, 80, 0.5);
+      color: #4caf50;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1.15rem;
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+      user-select: none;
+      display: none;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-weight: 600;
+      margin-top: 15px;
+      text-align: center;
+      user-select: none;
+      display: none;
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid rgba(231, 76, 60, 0.3);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .team-leader-info {
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 0 15px 30px;
+      }
+
+      form {
+        padding: 30px 25px;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+      }
+
+      .logo {
+        max-width: 250px;
+      }
+
+      select {
+        min-height: 52px;
+        font-size: 16px;
+        background-size: 18px;
+        background-position: right 15px center;
+        padding-right: 45px;
+      }
+
+      select option {
+        padding: 12px 15px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 30px 15px;
+      }
+
+      .logo {
+        max-width: 200px;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+      }
+
+      select {
+        min-height: 54px;
+        padding: 15px 50px 15px 15px;
+      }
+    }
+
+    @supports not (appearance: none) {
+      select {
+        background-image: none;
+        padding-right: 15px;
+      }
+    }
+
+    @media (prefers-contrast: high) {
+      select option {
+        background-color: black;
+        color: white;
+      }
+      
+      select option:checked {
+        background-color: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-container">
+    <img src="https://lh3.googleusercontent.com/d/1-towmqBr8ZX69-DPQetSfNbhB7_g2EiF" alt="CaseCation Logo" class="logo">
+  </div>
+  <p class="subtitle">Congratulations! <br> Fill up the form to claim your cashback reward 🤑 
+  </p>
+<div class="warning-container">
+  <div class="warning">
+    <p><strong>Please note that cashback is not for all semifinalists. The 6 finalist teams will be excluded. Instead, they'll receive these exciting rewards:</strong></p>
+    <ul>
+      <li><strong>Champion:</strong> 60,000 BDT</li>
+      <li><strong>1st Runner-up:</strong> 40,000 BDT</li>
+      <li><strong>2nd Runner-up:</strong> 20,000 BDT</li>
+      <li><strong>Other 3 Finalist Teams:</strong> 6,000 BDT each</li>
+    </ul>
+    <p>The cashback amount will be disbursed within <strong style="color: #ffc107; font-weight: 600;">22 September, 2025</strong>.</p>
+  </div>
+</div>
+</div>
+
+<div class="form-container">
+  <form id="registrationForm" novalidate>
+    <h2>Cashback Redemption Form</h2>
+
+    <div class="team-leader-info">
+      <label for="teamName">Team Name</label>
+      <div class="team-search-container">
+        <input 
+          id="teamName" 
+          name="Team Name" 
+          type="text" 
+          class="team-search-input"
+          required 
+          autocomplete="off" 
+          placeholder="Start typing to search your team name..."
+          title="Only team names from the dropdown are accepted"
+        />
+        <div class="team-dropdown" id="teamDropdown">
+          <!-- Team options will be populated here -->
+        </div>
+      </div>
+      
+      <label for="teamLeaderEmail">Team Leader's Email Address</label>
+      <input id="teamLeaderEmail" name="Team Leader's Email Address" type="email" required autocomplete="off" placeholder="Email that you used to register" />
+
+      <label for="teamLeaderPhone">Redemption Phone Number (Please double check it before submitting!)</label>
+      <input id="teamLeaderPhone" name="Team Leader's Phone Number" type="tel" required autocomplete="off" placeholder="01XXXXXXXXX" pattern="[0-9]{11}" maxlength="11" inputmode="numeric" />
+    </div>
+
+    <div>
+      <label for="paymentMethod">Method of Payment</label>
+      <select id="paymentMethod" name="Method of Payment" required>
+        <option value="" disabled selected>-- Select Method --</option>
+        <option value="Bkash">Bkash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+      </select>
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="confirmation" name="Confirmation" value="Confirmed" required />
+      <label for="confirmation">I confirm that all information provided is correct and I'm committed to bringing my best at the upcoming rounds of CaseCation Season 2!</label>
+    </div>
+
+    <div class="error-message" id="errorMsg">Please fill all required fields correctly before submitting.</div>
+
+    <button type="submit">Claim Reward!</button>
+
+          <div class="success" id="successMsg">Cashback claimed successfully! It will be disbursed by 22 September, 2025.</div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById("registrationForm");
+  const submitBtn = form.querySelector("button[type='submit']");
+  const successMsg = document.getElementById("successMsg");
+  const errorMsg = document.getElementById("errorMsg");
+  const fields = form.querySelectorAll("input, select");
+  
+  function logError(message, data = null) {
+    const timestamp = new Date().toISOString();
+    const logData = {
+      timestamp: timestamp,
+      message: message,
+      data: data,
+      userAgent: navigator.userAgent,
+      url: window.location.href
+    };
+    
+    try {
+      const existingLogs = JSON.parse(localStorage.getItem('errorLogs') || '[]');
+      existingLogs.push(logData);
+      if (existingLogs.length > 10) {
+        existingLogs.shift();
+      }
+      localStorage.setItem('errorLogs', JSON.stringify(existingLogs));
+    } catch (e) {
+    }
+  }
+  
+  const teamNameInput = document.getElementById("teamName");
+  const teamDropdown = document.getElementById("teamDropdown");
+  let allTeamNames = [];
+  let filteredTeams = [];
+  let selectedTeamIndex = -1;
+
+  async function fetchTeamNames() {
+    try {
+      const response = await fetch('https://script.google.com/macros/s/AKfycbxFsxgbSLSvAUUm4UJyuEXCULiLlJW7iHJ-qgUM4GmRib4vRMuV0CrfG21iCw_BBnoCwQ/exec');
+      if (response.ok) {
+        const data = await response.json();
+        if (data.teamNames && Array.isArray(data.teamNames)) {
+          allTeamNames = data.teamNames;
+        } else if (data.data && Array.isArray(data.data)) {
+          allTeamNames = data.data;
+        } else if (Array.isArray(data)) {
+          allTeamNames = data;
+        } else {
+          logError('Unexpected data structure received from server', data);
+          allTeamNames = [];
+        }
+        
+        if (allTeamNames.length === 0) {
+          teamNameInput.placeholder = 'No teams available. Please contact support.';
+          teamNameInput.disabled = true;
+          errorMsg.textContent = 'No teams available. Please contact support.';
+          errorMsg.style.display = 'block';
+        }
+      } else {
+        logError('Failed to fetch team names', { status: response.status });
+        
+        errorMsg.textContent = 'Failed to load team names. Please refresh the page.';
+        errorMsg.style.display = 'block';
+        teamNameInput.placeholder = 'Failed to load teams. Please refresh the page.';
+        teamNameInput.disabled = true;
+      }
+    } catch (error) {
+      logError('Network error fetching team names', error);
+      
+      errorMsg.textContent = 'Network error. Please check your connection and refresh the page.';
+      errorMsg.style.display = 'block';
+      teamNameInput.placeholder = 'Network error. Please check your connection.';
+      teamNameInput.disabled = true;
+    }
+  }
+
+  function filterTeamNames(searchTerm) {
+    if (!searchTerm.trim()) {
+      filteredTeams = [];
+      return;
+    }
+    
+    filteredTeams = allTeamNames.filter(team => 
+      team.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
+  function displayTeamOptions() {
+    if (filteredTeams.length === 0) {
+      teamDropdown.innerHTML = '<div class="no-results">No teams found</div>';
+      teamDropdown.classList.add('show');
+      return;
+    }
+
+    teamDropdown.innerHTML = filteredTeams.map((team, index) => 
+      `<div class="team-option" data-index="${index}">${team}</div>`
+    ).join('');
+    
+    teamDropdown.classList.add('show');
+    selectedTeamIndex = -1;
+  }
+
+  function selectTeam(teamName) {
+    teamNameInput.value = teamName;
+    teamDropdown.classList.remove('show');
+    teamNameInput.classList.remove('error');
+    teamNameInput.dataset.selectedTeam = teamName;
+  }
+  function validateTeamName() {
+    const inputValue = teamNameInput.value.trim();
+    const selectedTeam = teamNameInput.dataset.selectedTeam;
+    
+    if (inputValue !== selectedTeam) {
+      teamNameInput.classList.add('error');
+      teamNameInput.setCustomValidity('Please select a valid team name from the dropdown');
+      return false;
+    } else {
+      teamNameInput.classList.remove('error');
+      teamNameInput.setCustomValidity('');
+      return true;
+    }
+  }
+  function handleKeyNavigation(e) {
+    if (!teamDropdown.classList.contains('show')) return;
+
+    const options = teamDropdown.querySelectorAll('.team-option');
+    
+    switch(e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        selectedTeamIndex = Math.min(selectedTeamIndex + 1, options.length - 1);
+        updateSelection();
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        selectedTeamIndex = Math.max(selectedTeamIndex - 1, -1);
+        updateSelection();
+        break;
+      case 'Enter':
+        e.preventDefault();
+        if (selectedTeamIndex >= 0 && options[selectedTeamIndex]) {
+          selectTeam(filteredTeams[selectedTeamIndex]);
+        }
+        break;
+      case 'Escape':
+        teamDropdown.classList.remove('show');
+        selectedTeamIndex = -1;
+        break;
+    }
+  }
+
+  function updateSelection() {
+    const options = teamDropdown.querySelectorAll('.team-option');
+    options.forEach((option, index) => {
+      option.classList.toggle('selected', index === selectedTeamIndex);
+    });
+  }
+  teamNameInput.addEventListener('input', function() {
+    const searchTerm = this.value;
+    filterTeamNames(searchTerm);
+    displayTeamOptions();
+    
+          delete this.dataset.selectedTeam;
+      
+      if (errorMsg.style.display === "block") {
+        errorMsg.style.display = "none";
+      }
+      
+      validateTeamName();
+  });
+
+  teamNameInput.addEventListener('focus', function() {
+    if (this.value.trim()) {
+      filterTeamNames(this.value);
+      displayTeamOptions();
+    }
+  });
+
+  teamNameInput.addEventListener('keydown', handleKeyNavigation);
+
+  teamNameInput.addEventListener('blur', function() {
+    validateTeamName();
+  });
+  teamDropdown.addEventListener('click', function(e) {
+    if (e.target.classList.contains('team-option')) {
+      const index = parseInt(e.target.dataset.index);
+      selectTeam(filteredTeams[index]);
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!teamNameInput.contains(e.target) && !teamDropdown.contains(e.target)) {
+      teamDropdown.classList.remove('show');
+      selectedTeamIndex = -1;
+    }
+  });
+
+  function enhanceDropdowns() {
+    const selects = document.querySelectorAll('select');
+    
+    selects.forEach(select => {
+      select.addEventListener('focus', function() {
+        const options = Array.from(this.options);
+        options.forEach(option => {
+          if (option.value !== '') {
+            option.style.display = 'block';
+            option.style.backgroundColor = '#1a1a2e';
+            option.style.color = 'white';
+          }
+        });
+      });
+
+      select.addEventListener('change', function() {
+        if (this.value !== '') {
+          this.style.color = 'white';
+          this.classList.remove('error');
+        }
+      });
+
+      select.addEventListener('click', function() {
+        setTimeout(() => {
+          const options = Array.from(this.options);
+          options.forEach(option => {
+            if (option.value !== '') {
+              option.style.display = 'block';
+            }
+          });
+        }, 50);
+      });
+    });
+  }
+
+  function validateField(field) {
+    if (field.id === 'teamName') {
+      if (!validateTeamName()) {
+        field.classList.add("error");
+        return false;
+      } else {
+        field.classList.remove("error");
+        return true;
+      }
+    } else if (field.id === 'teamLeaderPhone') {
+      const phoneValue = field.value.trim();
+      if (phoneValue.length === 11 && /^\d{11}$/.test(phoneValue)) {
+        field.classList.remove("error");
+        return true;
+      } else {
+        field.classList.add("error");
+        return false;
+      }
+    } else {
+      if (!field.checkValidity()) {
+        field.classList.add("error");
+        return false;
+      } else {
+        field.classList.remove("error");
+        return true;
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    enhanceDropdowns();
+    fetchTeamNames();
+    
+    clearOldErrorLogs();
+    
+    const phoneInput = document.getElementById('teamLeaderPhone');
+    phoneInput.addEventListener('input', function(e) {
+      this.value = this.value.replace(/\D/g, '');
+      
+      if (this.value.length > 11) {
+        this.value = this.value.slice(0, 11);
+      }
+      
+      validateField(this);
+    });
+    
+    phoneInput.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+      const numericOnly = pastedText.replace(/\D/g, '').slice(0, 11);
+      this.value = numericOnly;
+      validateField(this);
+    });
+  });
+  
+  function clearOldErrorLogs() {
+    try {
+      const existingLogs = JSON.parse(localStorage.getItem('errorLogs') || '[]');
+      const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
+      
+      const recentLogs = existingLogs.filter(log => {
+        const logTime = new Date(log.timestamp).getTime();
+        return logTime > oneDayAgo;
+      });
+      
+      localStorage.setItem('errorLogs', JSON.stringify(recentLogs));
+    } catch (e) {
+    }
+  }
+  
+
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (submitBtn.classList.contains("loading")) {
+      return;
+    }
+
+    let invalidFound = false;
+    fields.forEach(field => {
+      if (!validateField(field)) {
+        if (!invalidFound) {
+          field.focus();
+          invalidFound = true;
+        }
+      }
+    });
+
+    if (invalidFound) {
+      errorMsg.style.display = "block";
+      successMsg.style.display = "none";
+      return;
+    } else {
+      errorMsg.style.display = "none";
+    }
+
+    const now = Date.now();
+    const lastSubmission = parseInt(localStorage.getItem('lastSubmission') || '0');
+    if (now - lastSubmission < 5000) {
+      errorMsg.textContent = "Please wait a few seconds before submitting again.";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    submitBtn.classList.add("loading");
+    submitBtn.textContent = "Submitting...";
+
+    const formData = new FormData(form);
+
+    fetch("https://script.google.com/macros/s/AKfycbxFsxgbSLSvAUUm4UJyuEXCULiLlJW7iHJ-qgUM4GmRib4vRMuV0CrfG21iCw_BBnoCwQ/exec", {
+      method: "POST",
+      body: formData
+    })
+    .then(response => {
+      if (response.ok) {
+        return response.json();
+      } else {
+        throw new Error('HTTP error! status: ' + response.status);
+      }
+    })
+    .then(data => {
+      if (data.success) {
+        logError('Form submitted successfully', { teamName: data.data?.teamName });
+        
+        localStorage.setItem('lastSubmission', Date.now().toString());
+        
+        form.reset();
+        teamNameInput.dataset.selectedTeam = '';
+        successMsg.style.display = "block";
+        successMsg.scrollIntoView({ behavior: 'smooth' });
+        fields.forEach(f => f.classList.remove("error"));
+      } else {
+        logError('Backend validation error', { error: data.error, teamName: data.data?.teamName });
+        
+        errorMsg.textContent = data.error || "Redemption failed. Please try again.";
+        errorMsg.style.display = "block";
+        successMsg.style.display = "none";
+      }
+    })
+    .catch(error => {
+      logError('Network error during form submission', error);
+      
+      errorMsg.textContent = "Network error. Please check your connection and try again.";
+      errorMsg.style.display = "block";
+      successMsg.style.display = "none";
+    })
+    .finally(() => {
+      submitBtn.classList.remove("loading");
+      submitBtn.textContent = "Claim Reward!";
+    });
+  });
+
+  fields.forEach(field => {
+    field.addEventListener("input", () => {
+      validateField(field);
+      if (errorMsg.style.display === "block") {
+        errorMsg.style.display = "none";
+      }
+    });
+    field.addEventListener("change", () => validateField(field));
+  });
+</script>
+
+</body>
+</html>
